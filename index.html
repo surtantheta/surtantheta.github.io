@@ -27,7 +27,7 @@
     <meta name="author" content="Tanuj Sur">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261030-driver-preview">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261220-metav3rse">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -388,6 +388,7 @@
           <div class="news-widget">
             <div class="news-content">
               <p class="news-title">Recent News 🎉</p>
+              <p class="news-description"><strong>Dec' 26</strong>: Our paper titled METAV3RSE: 4D Human-Object-Scene Reconstruction from Monocular Video is accepted at <strong>ICLR 2027</strong>.</p>
               <p class="news-description"><strong>Nov' 26</strong>: Introducing <a href="https://github.com/surtantheta/RoboClue" target="_blank" rel="noopener noreferrer">RoboClue</a>, an open-source toolkit for detecting silent errors in robot-learning pipelines and verifying their corrections.</p>
               <p class="news-description"><strong>Oct' 26</strong>: Recognised as <strong>Top Reviewer</strong> by Neural Information Processing Systems (NeurIPS), 2026.</p>
               <p class="news-description"><strong>Sep' 26</strong>: Our paper titled UniCon3R: Unified Contact-aware 4D Human-Scene Reconstruction from Monocular Video is accepted at <strong>NeurIPS 2026</strong>.</p>
@@ -415,6 +416,34 @@
             </tr>
           </tbody></table>
           <table class="papers-table" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+
+    <tr class="paper-row" id="metav3rse">
+      <td style="padding:20px;width:25%;vertical-align:middle">
+        <a class="paper-thumb paper-preview" data-paper-preview href="images/metav3rse_reconstruction.mp4"
+           target="_blank" rel="noopener noreferrer" aria-label="Watch the METAV3RSE reconstruction video">
+          <img src="images/metav3rse_teaser.png" alt="METAV3RSE reconstructing a human, manipulated object, and scene"
+               class="paper-preview-image" loading="lazy" decoding="async">
+          <video class="paper-preview-video" muted loop playsinline preload="none" aria-hidden="true">
+            <source src="images/metav3rse_reconstruction.mp4" type="video/mp4">
+          </video>
+        </a>
+      </td>
+      <td style="padding:20px;width:75%;vertical-align:middle">
+        <span class="papertitle">METAV3RSE: 4D Human-Object-Scene Reconstruction from Monocular Video</span>
+        <br>
+        <a href="https://surtantheta.github.io/"><u>Tanuj Sur</u></a>,
+        <a href="https://sha2nkt.github.io/">Shashank Tripathi</a>,
+        <a href="https://eldentse.github.io/">Tze Ho Elden Tse</a>,
+        <a href="https://www.comp.nus.edu.sg/~ayao/">Angela Yao</a>
+        <br>
+        <em>International Conference on Learning Representations</em>, 2027
+        <p>
+          We are the first to introduce a unified feed-forward framework for online 4D human-object-scene interaction (HOSI) reconstruction from monocular video.
+          METAV3RSE brings human-object and human-scene interaction together, jointly recovering the human, manipulated object, and surrounding scene in a common metric world frame.
+          It uses contact and visual evidence from a known object template to refine human and object reconstruction, supporting mixed reality, robotics, and embodied AI.
+        </p>
+      </td>
+    </tr>
 
     <tr class="paper-row">
       <td style="padding:20px;width:25%;vertical-align:middle">
@@ -1013,6 +1042,34 @@
   });
 </script> -->
 <!-- ================================================================================ -->
+
+<script type="text/javascript">
+  document.querySelectorAll('[data-paper-preview]').forEach((preview) => {
+    const video = preview.querySelector('video');
+    let wantsPlayback = false;
+
+    const start = () => {
+      if (prefersReducedMotion()) return;
+      wantsPlayback = true;
+      video.play().then(() => {
+        if (wantsPlayback) preview.classList.add('is-playing');
+        else video.pause();
+      }).catch(() => {});
+    };
+
+    const stop = () => {
+      wantsPlayback = false;
+      preview.classList.remove('is-playing');
+      video.pause();
+      try { video.currentTime = 0; } catch (e) {}
+    };
+
+    preview.addEventListener('mouseenter', start);
+    preview.addEventListener('mouseleave', stop);
+    preview.addEventListener('focus', start);
+    preview.addEventListener('blur', stop);
+  });
+</script>
 
 <!-- <script type="text/javascript" id="clustrmaps" src="https://cdn.clustrmaps.com/map_v2.js?cl=080808&amp;w=300&amp;t=tt&amp;d=hejYQdrJJ9tQWVfZsCcw0uNoHqCuKtcqP5hg4gckm-4&amp;co=ffffff&amp;cmo=3acc3a&amp;cmn=ff5353&amp;ct=808080" defer></script> -->
 <!-- <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d743e70afc034895a7a1fe68737dd054"}'></script> -->

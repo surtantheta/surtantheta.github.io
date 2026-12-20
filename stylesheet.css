@@ -353,6 +353,28 @@ h2 {
   transform: scale(1.08);
 }
 
+.paper-row .paper-preview {
+  display: block;
+}
+
+.paper-preview .paper-preview-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.paper-preview.is-playing .paper-preview-video {
+  opacity: 1;
+}
+
+.paper-preview.is-playing .paper-preview-image {
+  visibility: hidden;
+}
+
 .experience-logo {
   width: 140px;
   height: 96px;
